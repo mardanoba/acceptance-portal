@@ -6,7 +6,7 @@ const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 export default function StatusPage() {
   const { token } = useParams();
   const navigate = useNavigate();
-  const [passportId, setPassportId] = useState("");
+  const [Id, setId] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -15,21 +15,21 @@ export default function StatusPage() {
   }, []);
 
   const handleCheckStatus = async () => {
-    if (!passportId.trim()) return setError("Please enter your Passport ID.");
+    if (!Id.trim()) return setError("Please enter your ID.");
     setLoading(true);
     setError("");
     try {
       const res = await fetch(`${API}/api/employees/${token}`);
       if (!res.ok) throw new Error("Not found");
       const employee = await res.json();
-      if (employee.passport_id !== passportId.trim()) {
-        setError("Passport ID does not match. Please try again.");
+      if (employee.id !== Id.trim()) {
+        setError("ID does not match. Please try again.");
         setLoading(false);
         return;
       }
       navigate(`/congratulations/${token}`);
     } catch (err) {
-      setError("Could not verify your details. Please check your link and Passport ID.");
+      setError("Could not verify your details. Please check your link and ID.");
     }
     setLoading(false);
   };
@@ -72,8 +72,8 @@ export default function StatusPage() {
             <label style={styles.label}>ID</label>
             <input
               type="text"
-              placeholder="Enter your Passport ID"
-              value={passportId}
+              placeholder="Enter your ID"
+              value={Id}
               onChange={e => setId(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCheckStatus()}
               onFocus={e => {
