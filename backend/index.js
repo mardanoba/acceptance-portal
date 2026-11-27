@@ -30,7 +30,7 @@ app.post('/api/employees', upload.single('photo'), async (req, res) => {
     frontend: process.env.FRONTEND_URL ? 'SET' : 'MISSING',
   });
   try {
-    const { passport_id, full_name, work_id, work_type } = req.body;
+    const {id, full_name, work_id, work_type } = req.body;
 
     let photo_url = null;
     if (req.file) {
@@ -62,9 +62,9 @@ app.post('/api/employees', upload.single('photo'), async (req, res) => {
     }
 
     const result = await pool.query(
-      `INSERT INTO employees (passport_id, full_name, photo_url, work_id, work_type)
+      `INSERT INTO employees (id, full_name, photo_url, work_id, work_type)
        VALUES ($1, $2, $3, $4, $5) RETURNING token`,
-      [passport_id, full_name, photo_url, work_id, work_type]
+      [id, full_name, photo_url, work_id, work_type]
     );
 
     const token = result.rows[0].token;
