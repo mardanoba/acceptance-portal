@@ -5,7 +5,7 @@ import logo from '../assets/packlane.jpg';
 const API = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 export default function AdminPage() {
-  const [form, setForm] = useState({ passport_id: '', full_name: '', work_id: '', work_type: '' });
+  const [form, setForm] = useState({ id: '', full_name: '', work_id: '', work_type: '' });
   const [photo, setPhoto] = useState(null);
   const [photoPreview, setPhotoPreview] = useState(null);
   const [generatedLink, setGeneratedLink] = useState('');
@@ -29,7 +29,7 @@ export default function AdminPage() {
     setError('');
     try {
       const data = new FormData();
-      data.append('passport_id', form.passport_id);
+      data.append('id', form.id);
       data.append('full_name', form.full_name);
       data.append('work_id', form.work_id);
       data.append('work_type', form.work_type);
@@ -104,12 +104,12 @@ export default function AdminPage() {
 
               {/* PASSPORT ID */}
               <div style={styles.inputGroup}>
-                <label style={styles.label}>Passport ID</label>
+                <label style={styles.label}>ID</label>
                 <input
                   style={styles.input}
                   placeholder="e.g. AB1234567"
-                  value={form.passport_id}
-                  onChange={e => setForm({ ...form, passport_id: e.target.value })}
+                  value={form.id}
+                  onChange={e => setForm({ ...form,id: e.target.value })}
                   onFocus={e => { e.target.style.borderColor = "#2980b9"; e.target.style.boxShadow = "0 0 0 3px rgba(41,128,185,0.15)"; }}
                   onBlur={e => { e.target.style.borderColor = "#ddd"; e.target.style.boxShadow = "none"; }}
                   required
