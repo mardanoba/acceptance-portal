@@ -54,7 +54,7 @@ export default function StatusPage() {
           <div style={styles.heroBadge}>🔍 Identity Verification</div>
           <h1 style={styles.heroTitle}>Check Your Status</h1>
           <p style={styles.heroSub}>
-            Enter your Passport ID below to verify your identity and view your acceptance status.
+            Enter your ID below to verify your identity and view your acceptance status.
           </p>
         </div>
       </div>
@@ -65,16 +65,16 @@ export default function StatusPage() {
           <div style={styles.formIcon}>🗝</div>
           <h2 style={styles.formTitle}>Verify Your Identity</h2>
           <p style={styles.formText}>
-            Please enter the Passport ID you provided during your application.
+            Please enter the ID you provided during your application.
           </p>
 
           <div style={styles.inputGroup}>
-            <label style={styles.label}>Passport ID</label>
+            <label style={styles.label}>ID</label>
             <input
               type="text"
               placeholder="Enter your Passport ID"
               value={passportId}
-              onChange={e => setPassportId(e.target.value)}
+              onChange={e => setId(e.target.value)}
               onKeyDown={e => e.key === 'Enter' && handleCheckStatus()}
               onFocus={e => {
                 e.target.style.borderColor = "#2980b9";
