@@ -22,7 +22,7 @@ export default function StatusPage() {
       const res = await fetch(`${API}/api/employees/${token}`);
       if (!res.ok) throw new Error("Not found");
       const employee = await res.json();
-      if (employee.id !== Id.trim()) {
+      if (employee.passport_id !== Id.trim()) {
         setError("ID does not match. Please try again.");
         setLoading(false);
         return;
